@@ -533,12 +533,12 @@
 
         // 3. Zvuk kucanja staklenih krigli putem Tone.js
         const beerClickAudio = new Audio('free-sound-effects-opening-bottle-of-beer.mp3');
-beerClickAudio.preload = 'auto';
+        beerClickAudio.preload = 'auto';
 
-function playBeerClickSound() {
-  beerClickAudio.currentTime = 0;
-  beerClickAudio.play().catch(() => {});
-}
+        function playBeerClickSound() {
+          beerClickAudio.currentTime = 0;
+          beerClickAudio.play().catch(() => {});
+        }
 
         // 4. Interaktivno dugme "Nazdravi Maretu"
         let toastCount = 1482;
@@ -565,7 +565,7 @@ function playBeerClickSound() {
             document.getElementById('toast-feedback').textContent = randomPhrase;
 
             // Zvuk kucanja krigli
-            playBeerClinkSound();
+            playBeerClickSound();
 
             // Vizuelne čestice oko dugmeta (krigla + dim + žar)
             const btn = document.getElementById('toast-btn');
