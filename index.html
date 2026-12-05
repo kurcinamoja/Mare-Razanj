@@ -532,23 +532,13 @@
         }
 
         // 3. Zvuk kucanja staklenih krigli putem Tone.js
-        async function playBeerClinkSound() {
-            try {
-                await Tone.start();
-                const synth = new Tone.MetalSynth({
-                    frequency: 950,
-                    envelope: { attack: 0.001, decay: 0.28, release: 0.1 },
-                    harmonicity: 5.1,
-                    modulationIndex: 16,
-                    resonance: 4200,
-                    octaves: 1.2
-                }).toDestination();
-                synth.volume.value = -10;
-                synth.triggerAttackRelease("16n");
-            } catch (e) {
-                // Ignoriši ako pretraživač blokira audio kontekst
-            }
-        }
+        const beerClickAudio = new Audio('free-sound-effects-opening-bottle-of-beer.mp3');
+beerClickAudio.preload = 'auto';
+
+function playBeerClickSound() {
+  beerClickAudio.currentTime = 0;
+  beerClickAudio.play().catch(() => {});
+}
 
         // 4. Interaktivno dugme "Nazdravi Maretu"
         let toastCount = 1482;
